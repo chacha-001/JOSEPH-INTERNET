@@ -5,443 +5,87 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050810">
-
 <title>JOSEPH INTERNET | Digital Solutions</title>
 
 <style>
 :root {
-    --bg:#050810;
-    --panel:#0c1422;
-    --blue:#00d9ff;
-    --green:#00e88f;
-    --white:#f5f8ff;
-    --muted:#9ba9bb;
+ --bg:#050810;--panel:#0c1422;--blue:#00d9ff;
+ --green:#00e88f;--white:#f5f8ff;--muted:#9ba9bb;
 }
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-}
-
-body {
-    background:var(--bg);
-    color:var(--white);
-    font-family:Arial,sans-serif;
-    overflow-x:hidden;
-}
-
-a { text-decoration:none; color:inherit; }
-
-header {
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:rgba(5,8,16,.94);
-    backdrop-filter:blur(15px);
-    border-bottom:1px solid #142b3d;
-}
-
-.nav {
-    max-width:1150px;
-    margin:auto;
-    padding:18px 22px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-}
-
-.logo {
-    color:var(--blue);
-    font-size:22px;
-    font-weight:900;
-    letter-spacing:1px;
-}
-
-.logo span { color:var(--green); }
-
-.nav-links {
-    display:flex;
-    gap:25px;
-    align-items:center;
-}
-
-.nav-links a {
-    color:#c5d2e0;
-    font-size:14px;
-    transition:.3s;
-}
-
-.nav-links a:hover { color:var(--blue); }
-
-.nav-btn {
-    background:var(--green);
-    color:#00130b !important;
-    padding:11px 17px;
-    border-radius:8px;
-    font-weight:bold;
-}
-
-.hero {
-    min-height:510px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:90px 20px;
-    background:
-    radial-gradient(ellipse at 50% 35%,#073447 0%,transparent 60%),
-    linear-gradient(135deg,#050810,#07111d);
-}
-
-.hero-content { max-width:780px; }
-
-.tag {
-    display:inline-block;
-    color:var(--green);
-    border:1px solid #087c58;
-    background:#06251d;
-    padding:9px 17px;
-    border-radius:30px;
-    font-size:12px;
-    letter-spacing:2px;
-    margin-bottom:25px;
-}
-
-.hero h1 {
-    font-size:clamp(36px,7vw,65px);
-    font-weight:900;
-    line-height:1.12;
-    margin-bottom:20px;
-}
-
-.hero h1 span {
-    color:var(--blue);
-    text-shadow:0 0 25px #00d9ff55;
-}
-
-.hero p {
-    color:var(--muted);
-    line-height:1.8;
-    max-width:620px;
-    margin:0 auto 30px;
-}
-
-.hero-buttons {
-    display:flex;
-    justify-content:center;
-    gap:13px;
-    flex-wrap:wrap;
-}
-
-.btn {
-    display:inline-block;
-    padding:15px 24px;
-    border-radius:9px;
-    font-weight:bold;
-    font-size:14px;
-    transition:.3s;
-}
-
-.btn:hover { transform:translateY(-3px); }
-
-.primary {
-    background:var(--blue);
-    color:#001017;
-}
-
-.secondary {
-    border:1px solid #36546a;
-    color:white;
-}
-
-.container {
-    width:92%;
-    max-width:1100px;
-    margin:auto;
-}
-
-.section {
-    padding:75px 0;
-}
-
-.section-heading {
-    text-align:center;
-    margin-bottom:38px;
-}
-
-.section-heading h2 {
-    font-size:30px;
-    margin-bottom:12px;
-}
-
-.section-heading h2 span { color:var(--blue); }
-
-.section-heading p {
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
-}
-
-.network-title {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin:35px 0 20px;
-    font-size:22px;
-}
-
-.dot {
-    width:12px;
-    height:12px;
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 12px var(--green);
-}
-
-.vodacom-dot {
-    background:#ff3434;
-    box-shadow:0 0 12px #ff3434;
-}
-
-.packages {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:20px;
-}
-
-.package-card {
-    background:linear-gradient(145deg,#101d2e,#09111e);
-    border:1px solid #1c3348;
-    border-radius:15px;
-    padding:25px;
-    transition:.3s;
-}
-
-.package-card:hover {
-    transform:translateY(-6px);
-    border-color:var(--blue);
-    box-shadow:0 10px 35px #00d9ff15;
-}
-
-.package-card h3 {
-    font-size:19px;
-    margin-bottom:12px;
-}
-
-.package-card .duration {
-    color:var(--muted);
-    font-size:13px;
-    margin-bottom:18px;
-}
-
-.price {
-    color:var(--green);
-    font-size:27px;
-    font-weight:900;
-    margin-bottom:20px;
-}
-
-.buy-btn {
-    display:block;
-    width:100%;
-    border:0;
-    cursor:pointer;
-    background:var(--blue);
-    color:#001017;
-    text-align:center;
-    padding:13px;
-    border-radius:8px;
-    font-weight:900;
-    font-size:13px;
-}
-
-.buy-btn:hover { background:var(--green); }
-
-.features {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-}
-
-.feature {
-    background:var(--panel);
-    border:1px solid #1b3044;
-    border-radius:13px;
-    padding:25px;
-}
-
-.feature .emoji {
-    font-size:30px;
-    margin-bottom:15px;
-}
-
-.feature h3 {
-    color:var(--blue);
-    margin-bottom:10px;
-}
-
-.feature p {
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
-}
-
-.order-section {
-    background:linear-gradient(135deg,#062534,#07131d);
-    border:1px solid #15516a;
-    padding:45px 20px;
-    border-radius:18px;
-    text-align:center;
-}
-
-.order-section h2 {
-    font-size:28px;
-    margin-bottom:15px;
-}
-
-.order-section p {
-    color:#b5c5d4;
-    line-height:1.8;
-    margin-bottom:22px;
-}
-
-footer {
-    background:#080e18;
-    border-top:1px solid #17344a;
-    padding:45px 20px 20px;
-    text-align:center;
-}
-
-footer h2 {
-    color:var(--blue);
-    margin-bottom:12px;
-}
-
-footer p {
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.8;
-    margin:8px;
-}
-
-.whatsapp {
-    display:inline-block;
-    margin:15px 0;
-    background:var(--green);
-    color:#00150b;
-    padding:14px 25px;
-    border-radius:9px;
-    font-weight:900;
-}
-
-.copyright {
-    border-top:1px solid #1a2a3b;
-    margin-top:25px;
-    padding-top:20px;
-}
-
-/* ORDER MODAL */
-
-.modal {
-    display:none;
-    position:fixed;
-    inset:0;
-    background:#000c;
-    z-index:200;
-    align-items:center;
-    justify-content:center;
-    padding:15px;
-}
-
-.modal.active { display:flex; }
-
-.modal-box {
-    width:100%;
-    max-width:420px;
-    background:#101c2b;
-    border:1px solid var(--blue);
-    border-radius:16px;
-    padding:25px;
-}
-
-.modal-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-}
-
-.modal-top h3 { color:var(--blue); }
-
-.close {
-    background:none;
-    color:white;
-    border:0;
-    font-size:27px;
-    cursor:pointer;
-}
-
-.modal-box label {
-    display:block;
-    margin:15px 0 8px;
-    color:#dce8f4;
-    font-size:13px;
-}
-
-.modal-box input {
-    width:100%;
-    padding:14px;
-    border:1px solid #304b60;
-    background:#07111d;
-    border-radius:8px;
-    color:white;
-    outline:none;
-}
-
-.modal-box input:focus { border-color:var(--blue); }
-
-.selected {
-    background:#07111d;
-    padding:13px;
-    border-radius:8px;
-    color:var(--green);
-    font-weight:bold;
-    font-size:14px;
-}
-
-.submit-order {
-    width:100%;
-    margin-top:20px;
-    padding:15px;
-    border:0;
-    border-radius:8px;
-    background:var(--green);
-    font-weight:900;
-    cursor:pointer;
-}
-
-@media(max-width:650px) {
-    .nav {
-        flex-direction:column;
-        gap:15px;
-    }
-
-    .nav-links {
-        gap:16px;
-        flex-wrap:wrap;
-        justify-content:center;
-    }
-
-    .nav-links a { font-size:12px; }
-
-    .hero { min-height:450px; }
-
-    .section { padding:55px 0; }
-
-    .section-heading h2 { font-size:25px; }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:100;background:#050810ee;backdrop-filter:blur(15px);border-bottom:1px solid #142b3d}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{color:var(--blue);font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:#c5d2e0;font-size:13px}
+.nav-links a:hover{color:var(--blue)}
+.nav-btn{background:var(--green);color:#00130b!important;padding:11px 15px;border-radius:8px;font-weight:bold}
+.hero{min-height:490px;display:flex;justify-content:center;align-items:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at 50% 35%,#073447,transparent 60%),linear-gradient(135deg,#050810,#07111d)}
+.hero-content{max-width:780px}
+.tag{display:inline-block;color:var(--green);border:1px solid #087c58;background:#06251d;padding:9px 17px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:25px}
+.hero h1{font-size:clamp(36px,7vw,65px);line-height:1.12;margin-bottom:20px}
+.hero h1 span,.section-heading h2 span{color:var(--blue)}
+.hero p{color:var(--muted);line-height:1.8;max-width:620px;margin:0 auto 30px}
+.hero-buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 24px;border-radius:9px;font-weight:bold;font-size:14px}
+.primary{background:var(--blue);color:#001017}
+.secondary{border:1px solid #36546a;color:white}
+.container{width:92%;max-width:1100px;margin:auto}
+.section{padding:70px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:30px;margin-bottom:12px}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.7}
+.network-title{display:flex;align-items:center;gap:12px;margin:35px 0 20px;font-size:22px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.vodacom-dot{background:#ff3434;box-shadow:0 0 12px #ff3434}
+.packages,.movie-grid,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.package-card,.movie-card{background:linear-gradient(145deg,#101d2e,#09111e);border:1px solid #1c3348;border-radius:15px;padding:24px;transition:.3s}
+.package-card:hover,.movie-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 10px 35px #00d9ff15}
+.package-card h3,.movie-card h3{font-size:19px;margin-bottom:12px}
+.duration,.movie-card p{color:var(--muted);font-size:13px;margin-bottom:17px;line-height:1.7}
+.price{color:var(--green);font-size:27px;font-weight:900;margin-bottom:20px}
+.buy-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--blue);color:#001017;text-align:center;padding:13px;border-radius:8px;font-weight:900;font-size:13px}
+.buy-btn:hover{background:var(--green)}
+.movie-poster{height:150px;border-radius:10px;background:linear-gradient(135deg,#102e40,#101526);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:17px;border:1px solid #24435a}
+.movie-status{display:inline-block;color:var(--green);font-size:11px;border:1px solid #087c58;padding:5px 10px;border-radius:20px;margin-bottom:12px}
+.empty-movies{border:1px dashed #36546a;border-radius:14px;padding:35px 20px;text-align:center;color:var(--muted);line-height:1.8}
+.feature{background:var(--panel);border:1px solid #1b3044;border-radius:13px;padding:25px}
+.emoji{font-size:30px;margin-bottom:15px}
+.feature h3{color:var(--blue);margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.7}
+.order-section{background:linear-gradient(135deg,#062534,#07131d);border:1px solid #15516a;padding:45px 20px;border-radius:18px;text-align:center}
+.order-section h2{font-size:28px;margin-bottom:15px}
+.order-section p{color:#b5c5d4;line-height:1.8;margin-bottom:22px}
+footer{background:#080e18;border-top:1px solid #17344a;padding:45px 20px 20px;text-align:center}
+footer h2{color:var(--blue);margin-bottom:12px}
+footer p{color:var(--muted);font-size:13px;line-height:1.8;margin:8px}
+.whatsapp{display:inline-block;margin:15px 0;background:var(--green);color:#00150b;padding:14px 25px;border-radius:9px;font-weight:900}
+.copyright{border-top:1px solid #1a2a3b;margin-top:25px;padding-top:20px}
+
+/* PAYMENT WINDOW */
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:200;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
+.modal.active{display:flex}
+.modal-box{width:100%;max-width:450px;background:#101c2b;border:1px solid var(--blue);border-radius:16px;padding:25px;margin:auto}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-top h3{color:var(--blue)}
+.close{background:none;color:white;border:0;font-size:27px;cursor:pointer}
+label{display:block;margin:15px 0 8px;color:#dce8f4;font-size:13px}
+input,select{width:100%;padding:14px;border:1px solid #304b60;background:#07111d;border-radius:8px;color:white;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.selected,.payment-info{background:#07111d;padding:14px;border-radius:8px;color:var(--green);font-weight:bold;font-size:14px;line-height:1.8}
+.payment-info{display:none;margin-top:15px;border:1px solid #087c58}
+.submit-order{width:100%;margin-top:20px;padding:15px;border:0;border-radius:8px;background:var(--green);font-weight:900;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:650px){
+ .nav{flex-direction:column;gap:15px}
+ .nav-links{gap:13px;justify-content:center}
+ .nav-links a{font-size:11px}
+ .hero{min-height:440px}
+ .section{padding:55px 0}
+ .section-heading h2{font-size:25px}
 }
 </style>
 </head>
@@ -450,263 +94,272 @@ footer p {
 
 <header>
 <nav class="nav">
-    <a href="#" class="logo">JOSEPH <span>INTERNET</span></a>
-
-    <div class="nav-links">
-        <a href="#home">HOME</a>
-        <a href="#bundles">BUNDLES</a>
-        <a href="#services">SERVICES</a>
-        <a href="#contact">CONTACT</a>
-        <a href="#bundles" class="nav-btn">ORDER NOW</a>
-    </div>
+<a href="#home" class="logo">JOSEPH <span>INTERNET</span></a>
+<div class="nav-links">
+<a href="#home">HOME</a>
+<a href="#bundles">BUNDLES</a>
+<a href="#movies">MOVIES</a>
+<a href="#services">SERVICES</a>
+<a href="#contact">CONTACT</a>
+</div>
 </nav>
 </header>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
 <div class="hero-content">
-
-    <div class="tag">CONNECTED TO THE WORLD 🌍</div>
-
-    <h1>WELCOME TO <span>JOSEPH INTERNET</span></h1>
-
-    <p>
-        Karibu kwenye huduma zetu za internet na digital solutions.
-        Pata vifurushi kwa bei nafuu, huduma ya haraka
-        na mawasiliano ya kuaminika.
-    </p>
-
-    <div class="hero-buttons">
-        <a href="#bundles" class="btn primary">🔥 VIEW PACKAGES</a>
-        <a href="#contact" class="btn secondary">CONTACT US</a>
-    </div>
-
+<div class="tag">CONNECTED TO THE WORLD 🌍</div>
+<h1>WELCOME TO <span>JOSEPH INTERNET</span></h1>
+<p>Karibu kwenye huduma zetu za internet, movies na digital solutions. Pata huduma kwa urahisi na mawasiliano ya kuaminika.</p>
+<div class="hero-buttons">
+<a href="#bundles" class="btn primary">🔥 VIEW PACKAGES</a>
+<a href="#movies" class="btn secondary">🎬 EXPLORE MOVIES</a>
+</div>
 </div>
 </section>
 
-<!-- BUNDLES -->
-
+<!-- INTERNET BUNDLES -->
 <section class="section" id="bundles">
 <div class="container">
+<div class="section-heading">
+<h2>OUR <span>INTERNET BUNDLES</span></h2>
+<p>Chagua kifurushi chako na uagize kwa urahisi.</p>
+</div>
 
-    <div class="section-heading">
-        <h2>OUR <span>INTERNET BUNDLES</span></h2>
-        <p>Chagua kifurushi chako na uagize kwa urahisi kupitia WhatsApp.</p>
-    </div>
+<h3 class="network-title"><span class="dot vodacom-dot"></span> VODACOM</h3>
+<div class="packages">
+<div class="package-card">
+<h3>Unlimited Wiki 1</h3><p class="duration">Vodacom Internet</p>
+<div class="price">4,000 Tsh</div>
+<button class="buy-btn" onclick="order('Vodacom Unlimited Wiki 1','4,000 Tsh')">NUNUA SASA</button>
+</div>
+<div class="package-card">
+<h3>Unlimited Wiki 2</h3><p class="duration">Vodacom Internet</p>
+<div class="price">8,000 Tsh</div>
+<button class="buy-btn" onclick="order('Vodacom Unlimited Wiki 2','8,000 Tsh')">NUNUA SASA</button>
+</div>
+<div class="package-card">
+<h3>Unlimited Mwezi</h3><p class="duration">Vodacom Internet</p>
+<div class="price">16,000 Tsh</div>
+<button class="buy-btn" onclick="order('Vodacom Unlimited Mwezi','16,000 Tsh')">NUNUA SASA</button>
+</div>
+</div>
 
-    <h3 class="network-title">
-        <span class="dot vodacom-dot"></span> VODACOM
-    </h3>
+<h3 class="network-title"><span class="dot"></span> HALOTEL</h3>
+<div class="packages">
+<div class="package-card">
+<h3>4GB</h3><p class="duration">Halotel Internet</p>
+<div class="price">5,000 Tsh</div>
+<button class="buy-btn" onclick="order('Halotel 4GB','5,000 Tsh')">NUNUA SASA</button>
+</div>
+<div class="package-card">
+<h3>5GB Mwezi</h3><p class="duration">Halotel Internet</p>
+<div class="price">6,000 Tsh</div>
+<button class="buy-btn" onclick="order('Halotel 5GB Mwezi','6,000 Tsh')">NUNUA SASA</button>
+</div>
+<div class="package-card">
+<h3>10GB Mwezi</h3><p class="duration">Halotel Internet</p>
+<div class="price">11,500 Tsh</div>
+<button class="buy-btn" onclick="order('Halotel 10GB Mwezi','11,500 Tsh')">NUNUA SASA</button>
+</div>
+<div class="package-card">
+<h3>Activation Kuvuna GB</h3><p class="duration">Halotel Activation</p>
+<div class="price">15,000 Tsh</div>
+<button class="buy-btn" onclick="order('Halotel Activation Kuvuna GB','15,000 Tsh')">NUNUA SASA</button>
+</div>
+</div>
+</div>
+</section>
 
-    <div class="packages">
-
-        <div class="package-card">
-            <h3>Unlimited Wiki 1</h3>
-            <p class="duration">Vodacom Internet</p>
-            <div class="price">4,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Vodacom Unlimited Wiki 1','4,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-        <div class="package-card">
-            <h3>Unlimited Wiki 2</h3>
-            <p class="duration">Vodacom Internet</p>
-            <div class="price">8,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Vodacom Unlimited Wiki 2','8,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-        <div class="package-card">
-            <h3>Unlimited Mwezi</h3>
-            <p class="duration">Vodacom Internet</p>
-            <div class="price">16,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Vodacom Unlimited Mwezi','16,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-    </div>
-
-    <h3 class="network-title">
-        <span class="dot"></span> HALOTEL
-    </h3>
-
-    <div class="packages">
-
-        <div class="package-card">
-            <h3>4GB</h3>
-            <p class="duration">Halotel Internet</p>
-            <div class="price">5,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Halotel 4GB','5,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-        <div class="package-card">
-            <h3>5GB Mwezi</h3>
-            <p class="duration">Halotel Internet</p>
-            <div class="price">6,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Halotel 5GB Mwezi','6,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-        <div class="package-card">
-            <h3>10GB Mwezi</h3>
-            <p class="duration">Halotel Internet</p>
-            <div class="price">11,500 Tsh</div>
-            <button class="buy-btn" onclick="order('Halotel 10GB Mwezi','11,500 Tsh')">NUNUA SASA</button>
-        </div>
-
-        <div class="package-card">
-            <h3>Activation Kuvuna GB</h3>
-            <p class="duration">Halotel Activation</p>
-            <div class="price">15,000 Tsh</div>
-            <button class="buy-btn" onclick="order('Halotel Activation Kuvuna GB','15,000 Tsh')">NUNUA SASA</button>
-        </div>
-
-    </div>
-
+<!-- MOVIES -->
+<section class="section" id="movies">
+<div class="container">
+<div class="section-heading">
+<h2>MOVIES <span>& SERIES</span> 🎬</h2>
+<p>Burudani za filamu na series. Filamu zitaongezwa hapa kupitia mfumo wa usimamizi.</p>
+</div>
+<div class="packages">
+<div class="movie-card">
+<div class="movie-poster">🥊</div>
+<span class="movie-status">FIGHTING</span>
+<h3>Fighting Movies</h3>
+<p>Filamu za mapigano na michezo ya ndondi.</p>
+</div>
+<div class="movie-card">
+<div class="movie-poster">💥</div>
+<span class="movie-status">ACTION</span>
+<h3>Action Movies</h3>
+<p>Filamu za kusisimua na matukio ya kusisimua.</p>
+</div>
+<div class="movie-card">
+<div class="movie-poster">📺</div>
+<span class="movie-status">SERIES</span>
+<h3>TV Series</h3>
+<p>Series na vipindi vitakavyoongezwa.</p>
+</div>
+<div class="movie-card">
+<div class="movie-poster">🎭</div>
+<span class="movie-status">DRAMA & COMEDY</span>
+<h3>Drama & Comedy</h3>
+<p>Burudani za drama na vichekesho.</p>
+</div>
+</div>
+<div class="empty-movies" style="margin-top:22px">
+<strong>🎞️ MOVIES COMING SOON</strong><br>
+Filamu na series zitawekwa hapa baada ya kuunganishwa kwa mfumo wa usimamizi.
+</div>
 </div>
 </section>
 
 <!-- SERVICES -->
-
 <section class="section" id="services">
 <div class="container">
-
-    <div class="section-heading">
-        <h2>WHY <span>CHOOSE US?</span></h2>
-        <p>Tunajali huduma na uzoefu wa kila mteja.</p>
-    </div>
-
-    <div class="features">
-
-        <div class="feature">
-            <div class="emoji">⚡</div>
-            <h3>FAST SERVICE</h3>
-            <p>Huduma ya haraka na mawasiliano rahisi kupitia WhatsApp.</p>
-        </div>
-
-        <div class="feature">
-            <div class="emoji">💎</div>
-            <h3>AFFORDABLE PRICES</h3>
-            <p>Vifurushi kwa bei nafuu kulingana na chaguo lako.</p>
-        </div>
-
-        <div class="feature">
-            <div class="emoji">🔒</div>
-            <h3>TRUST & SUPPORT</h3>
-            <p>Tunaamini uaminifu ni nguzo muhimu katika biashara.</p>
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<h2>WHY <span>CHOOSE US?</span></h2>
+<p>Tunajali huduma na uzoefu wa kila mteja.</p>
+</div>
+<div class="features">
+<div class="feature"><div class="emoji">⚡</div><h3>FAST SERVICE</h3><p>Huduma ya haraka na mawasiliano rahisi kupitia WhatsApp.</p></div>
+<div class="feature"><div class="emoji">💎</div><h3>AFFORDABLE PRICES</h3><p>Vifurushi kwa bei nafuu kulingana na chaguo lako.</p></div>
+<div class="feature"><div class="emoji">🔒</div><h3>TRUST & SUPPORT</h3><p>Tunaamini uaminifu ni nguzo muhimu katika biashara.</p></div>
+</div>
 </div>
 </section>
-
-<!-- ORDER -->
 
 <section class="section">
 <div class="container">
-    <div class="order-section">
-        <h2>READY TO CONNECT? 🌍</h2>
-        <p>
-            Chagua kifurushi unachokihitaji na tuwasiliane
-            kupitia WhatsApp kwa ajili ya oda yako.
-        </p>
-        <a href="#bundles" class="btn primary">CHAGUA KIFURUSHI</a>
-    </div>
+<div class="order-section">
+<h2>READY TO CONNECT? 🌍</h2>
+<p>Chagua kifurushi unachokihitaji na uagize kupitia mfumo wetu.</p>
+<a href="#bundles" class="btn primary">CHAGUA KIFURUSHI</a>
+</div>
 </div>
 </section>
 
-<!-- CONTACT -->
-
 <footer id="contact">
-    <h2>JOSEPH INTERNET</h2>
-
-    <p>Internet Services & Digital Solutions</p>
-    <p>CONNECTED TO THE WORLD 🌍</p>
-
-    <a class="whatsapp"
-       href="https://wa.me/255780528612">
-       WHATSAPP: 0780528612
-    </a>
-
-    <p>Kwa oda na maelezo zaidi wasiliana nasi.</p>
-
-    <div class="copyright">
-        <p>© 2026 JOSEPH INTERNET. All Rights Reserved.</p>
-        <p>POWERED BY CYBER JOSEPH TZ</p>
-    </div>
+<h2>JOSEPH INTERNET</h2>
+<p>Internet Services & Digital Solutions</p>
+<p>CONNECTED TO THE WORLD 🌍</p>
+<a class="whatsapp" href="https://wa.me/255780528612">WHATSAPP: 0780528612</a>
+<p>Kwa oda na maelezo zaidi wasiliana nasi.</p>
+<div class="copyright">
+<p>© 2026 JOSEPH INTERNET. All Rights Reserved.</p>
+<p>POWERED BY CYBER JOSEPH TZ</p>
+</div>
 </footer>
 
-<!-- ORDER FORM -->
-
+<!-- PAYMENT MODAL -->
 <div class="modal" id="orderModal">
 <div class="modal-box">
+<div class="modal-top">
+<h3>COMPLETE YOUR ORDER</h3>
+<button class="close" onclick="closeOrder()">×</button>
+</div>
 
-    <div class="modal-top">
-        <h3>COMPLETE YOUR ORDER</h3>
-        <button class="close" onclick="closeOrder()">×</button>
-    </div>
+<form id="orderForm">
+<label>Huduma uliyochagua</label>
+<div class="selected" id="selectedPackage"></div>
 
-    <form id="orderForm">
+<label>Jina lako</label>
+<input type="text" id="customerName" placeholder="Andika jina lako" required>
 
-        <label>Kifurushi ulichochagua</label>
-        <div class="selected" id="selectedPackage"></div>
+<label>Namba ya simu ya kupokea huduma</label>
+<input type="tel" id="customerPhone" placeholder="Mfano: 07XXXXXXXX" required>
 
-        <label>Jina lako</label>
-        <input type="text" id="customerName"
-               placeholder="Andika jina lako" required>
+<label>Chagua njia ya malipo</label>
+<select id="paymentMethod" required>
+<option value="">-- Chagua mtandao --</option>
+<option value="Airtel Money">Airtel Money</option>
+<option value="Mixx by Yas">Mixx by Yas</option>
+<option value="HaloPesa">HaloPesa</option>
+</select>
 
-        <label>Namba ya simu ya kupokea huduma</label>
-        <input type="tel" id="customerPhone"
-               placeholder="Mfano: 07XXXXXXXX" required>
+<div class="payment-info" id="paymentInfo"></div>
 
-        <button class="submit-order" type="submit">
-            TUMA ODA KUPITIA WHATSAPP
-        </button>
+<label>Namba ya muamala (baada ya kulipa)</label>
+<input type="text" id="transactionId" placeholder="Andika transaction ID" required>
 
-    </form>
+<p class="note">Baada ya kulipa, tuma taarifa zako kwa WhatsApp. Huduma itatolewa baada ya muamala kuthibitishwa na msimamizi.</p>
+
+<button class="submit-order" type="submit">TUMA TAARIFA WHATSAPP</button>
+</form>
 </div>
 </div>
 
 <script>
-let selectedName = "";
-let selectedPrice = "";
+let selectedName="";
+let selectedPrice="";
 
-function order(name,price) {
-    selectedName = name;
-    selectedPrice = price;
+const paymentAccounts={
+ "Airtel Money":{
+  number:"13312761",
+  name:"RAMADHANI HALIDI MBOKOZE"
+ },
+ "Mixx by Yas":{
+  number:"5571861",
+  name:"HAMISI HABIBU MKINDI"
+ },
+ "HaloPesa":{
+  number:"23917281",
+  name:"MARWA SHOP"
+ }
+};
 
-    document.getElementById("selectedPackage").textContent =
-        name + " - " + price;
-
-    document.getElementById("orderModal").classList.add("active");
+function order(name,price){
+ selectedName=name;
+ selectedPrice=price;
+ document.getElementById("selectedPackage").textContent=name+" - "+price;
+ document.getElementById("orderModal").classList.add("active");
 }
 
-function closeOrder() {
-    document.getElementById("orderModal").classList.remove("active");
+function closeOrder(){
+ document.getElementById("orderModal").classList.remove("active");
 }
 
-document.getElementById("orderForm").addEventListener("submit",function(e) {
-    e.preventDefault();
+document.getElementById("paymentMethod").addEventListener("change",function(){
+ const account=paymentAccounts[this.value];
+ const box=document.getElementById("paymentInfo");
 
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
+ if(!account){
+  box.style.display="none";
+  return;
+ }
 
-    if(!name || !phone) {
-        alert("Tafadhali jaza taarifa zote.");
-        return;
-    }
+ box.style.display="block";
+ box.innerHTML=
+  "LIPA KWA: "+this.value+
+  "<br>LIPA NAMBA: "+account.number+
+  "<br>JINA: "+account.name+
+  "<br><br>Hakikisha jina la mpokeaji linalingana kabla ya kutuma pesa.";
+});
 
-    const message =
-        "HABARI JOSEPH INTERNET!%0A%0A" +
-        "Nahitaji kufanya oda ya kifurushi.%0A%0A" +
-        "Jina: " + encodeURIComponent(name) + "%0A" +
-        "Namba ya simu: " + encodeURIComponent(phone) + "%0A" +
-        "Kifurushi: " + encodeURIComponent(selectedName) + "%0A" +
-        "Bei: " + encodeURIComponent(selectedPrice) + "%0A%0A" +
-        "Naomba maelekezo ya malipo.";
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
 
-    window.open(
-        "https://wa.me/255780528612?text=" + message,
-        "_blank"
-    );
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const method=document.getElementById("paymentMethod").value;
+ const transaction=document.getElementById("transactionId").value.trim();
+
+ if(!name||!phone||!method||!transaction){
+  alert("Tafadhali jaza taarifa zote.");
+  return;
+ }
+
+ const account=paymentAccounts[method];
+
+ const message=
+ "HABARI JOSEPH INTERNET!%0A%0A"+
+ "NIMEWASILISHA ODA YANGU.%0A"+
+ "Jina: "+encodeURIComponent(name)+"%0A"+
+ "Simu: "+encodeURIComponent(phone)+"%0A"+
+ "Huduma: "+encodeURIComponent(selectedName)+"%0A"+
+ "Bei: "+encodeURIComponent(selectedPrice)+"%0A"+
+ "Njia ya malipo: "+encodeURIComponent(method)+"%0A"+
+ "Lipa Namba: "+account.number+"%0A"+
+ "Transaction ID: "+encodeURIComponent(transaction)+"%0A%0A"+
+ "Naomba uthibitisho wa malipo na huduma.";
+
+ window.open("https://wa.me/255780528612?text="+message,"_blank");
 });
 </script>
 
