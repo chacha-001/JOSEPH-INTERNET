@@ -200,18 +200,23 @@ input:focus,select:focus{border-color:var(--blue)}
 
 <body>
 
+
 <header>
-<nav class="nav">
-<a href="#home" class="logo">JOSEPH <span>INTERNET</span></a>
-<div class="nav-links">
-<a href="#home">HOME</a>
-<a href="#bundles">BUNDLES</a>
-<a href="#movies">MOVIES</a>
-<a href="#services">SERVICES</a>
-<a href="#contact">CONTACT</a>
-</div>
-</nav>
+  <nav class="nav">
+    <a href="#home" class="logo">
+      <img src="joseph-logo.png" alt="JOSEPH INTERNET Logo">
+    </a>
+
+    <div class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#bundles">BUNDLES</a>
+      <a href="#movies">MOVIES</a>
+      <a href="#services">SERVICES</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
 </header>
+
 
 <section class="hero" id="home">
 <div class="hero-content">
@@ -548,6 +553,14 @@ async function loadMovies() {
 
 loadPackages();
 loadMovies();
+ 
+.logo img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 </script>
 
 </body>
