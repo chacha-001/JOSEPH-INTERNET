@@ -18,8 +18,14 @@ body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overfl
 a{text-decoration:none;color:inherit}
 header{position:sticky;top:0;z-index:100;background:#050810ee;backdrop-filter:blur(15px);border-bottom:1px solid #142b3d}
 .nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{color:var(--blue);font-size:22px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--green)}
+.logo{display:flex;align-items:center}
+.logo img{
+ height:55px;
+ width:auto;
+ max-width:220px;
+ object-fit:contain;
+ display:block;
+}
 .nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .nav-links a{color:#c5d2e0;font-size:13px}
 .nav-links a:hover{color:var(--blue)}
@@ -194,29 +200,27 @@ input:focus,select:focus{border-color:var(--blue)}
  .hero{min-height:440px}
  .section{padding:55px 0}
  .section-heading h2{font-size:25px}
+ .logo img{height:48px}
 }
 </style>
 </head>
 
 <body>
 
-
 <header>
-  <nav class="nav">
-    <a href="#home" class="logo">
-      <img src="joseph-logo.png" alt="JOSEPH INTERNET Logo">
-    </a>
-
-    <div class="nav-links">
-      <a href="#home">HOME</a>
-      <a href="#bundles">BUNDLES</a>
-      <a href="#movies">MOVIES</a>
-      <a href="#services">SERVICES</a>
-      <a href="#contact">CONTACT</a>
-    </div>
-  </nav>
+<nav class="nav">
+<a href="#home" class="logo">
+<img src="joseph-logo.png" alt="JOSEPH INTERNET Logo">
+</a>
+<div class="nav-links">
+<a href="#home">HOME</a>
+<a href="#bundles">BUNDLES</a>
+<a href="#movies">MOVIES</a>
+<a href="#services">SERVICES</a>
+<a href="#contact">CONTACT</a>
+</div>
+</nav>
 </header>
-
 
 <section class="hero" id="home">
 <div class="hero-content">
@@ -553,14 +557,6 @@ async function loadMovies() {
 
 loadPackages();
 loadMovies();
- 
-.logo img {
-  height: 55px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
 </script>
 
 </body>
