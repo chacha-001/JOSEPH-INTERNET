@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -22,7 +23,6 @@ header{position:sticky;top:0;z-index:100;background:#050810ee;backdrop-filter:bl
 .nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .nav-links a{color:#c5d2e0;font-size:13px}
 .nav-links a:hover{color:var(--blue)}
-.nav-btn{background:var(--green);color:#00130b!important;padding:11px 15px;border-radius:8px;font-weight:bold}
 .hero{min-height:490px;display:flex;justify-content:center;align-items:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at 50% 35%,#073447,transparent 60%),linear-gradient(135deg,#050810,#07111d)}
 .hero-content{max-width:780px}
 .tag{display:inline-block;color:var(--green);border:1px solid #087c58;background:#06251d;padding:9px 17px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:25px}
@@ -41,17 +41,106 @@ header{position:sticky;top:0;z-index:100;background:#050810ee;backdrop-filter:bl
 .network-title{display:flex;align-items:center;gap:12px;margin:35px 0 20px;font-size:22px}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
 .vodacom-dot{background:#ff3434;box-shadow:0 0 12px #ff3434}
-.packages,.movie-grid,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.package-card,.movie-card{background:linear-gradient(145deg,#101d2e,#09111e);border:1px solid #1c3348;border-radius:15px;padding:24px;transition:.3s}
-.package-card:hover,.movie-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 10px 35px #00d9ff15}
-.package-card h3,.movie-card h3{font-size:19px;margin-bottom:12px}
-.duration,.movie-card p{color:var(--muted);font-size:13px;margin-bottom:17px;line-height:1.7}
-.price{color:var(--green);font-size:27px;font-weight:900;margin-bottom:20px}
-.buy-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--blue);color:#001017;text-align:center;padding:13px;border-radius:8px;font-weight:900;font-size:13px}
+
+.packages,.features{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+
+.package-card,.movie-card{
+ background:linear-gradient(145deg,#101d2e,#09111e);
+ border:1px solid #1c3348;
+ border-radius:15px;
+ padding:20px;
+ transition:.3s;
+ min-width:0;
+}
+
+.package-card:hover,.movie-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 10px 35px #00d9ff15;
+}
+
+.package-card h3,.movie-card h3{font-size:16px;margin-bottom:10px}
+.duration,.movie-card p{color:var(--muted);font-size:13px;margin-bottom:15px;line-height:1.7}
+.price{color:var(--green);font-size:25px;font-weight:900;margin-bottom:18px}
+
+.buy-btn{
+ display:block;
+ width:100%;
+ border:0;
+ cursor:pointer;
+ background:var(--blue);
+ color:#001017;
+ text-align:center;
+ padding:13px;
+ border-radius:8px;
+ font-weight:900;
+ font-size:13px;
+}
 .buy-btn:hover{background:var(--green)}
-.movie-poster{height:150px;border-radius:10px;background:linear-gradient(135deg,#102e40,#101526);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:17px;border:1px solid #24435a}
-.movie-status{display:inline-block;color:var(--green);font-size:11px;border:1px solid #087c58;padding:5px 10px;border-radius:20px;margin-bottom:12px}
-.empty-movies{border:1px dashed #36546a;border-radius:14px;padding:35px 20px;text-align:center;color:var(--muted);line-height:1.8}
+
+.movie-poster{
+ width:100%;
+ aspect-ratio:2/3;
+ height:auto;
+ border-radius:8px;
+ background:linear-gradient(135deg,#102e40,#101526);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:42px;
+ margin-bottom:10px;
+ border:1px solid #24435a;
+ overflow:hidden;
+}
+
+.movie-poster img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.movie-status{
+ display:inline-block;
+ color:var(--green);
+ font-size:10px;
+ border:1px solid #087c58;
+ padding:5px 9px;
+ border-radius:20px;
+ margin-bottom:9px;
+}
+
+.movie-card h3{
+ font-size:13px;
+ line-height:1.4;
+ margin-bottom:7px;
+}
+
+.movie-card p{
+ font-size:11px;
+ line-height:1.5;
+ margin-bottom:12px;
+ overflow-wrap:anywhere;
+}
+
+.movie-card .buy-btn{
+ padding:10px 5px;
+ font-size:11px;
+}
+
+.empty-movies{
+ border:1px dashed #36546a;
+ border-radius:14px;
+ padding:35px 20px;
+ text-align:center;
+ color:var(--muted);
+ line-height:1.8;
+}
+
 .feature{background:var(--panel);border:1px solid #1b3044;border-radius:13px;padding:25px}
 .emoji{font-size:30px;margin-bottom:15px}
 .feature h3{color:var(--blue);margin-bottom:10px}
@@ -79,6 +168,25 @@ input:focus,select:focus{border-color:var(--blue)}
 .payment-info{display:none;margin-top:15px;border:1px solid #087c58}
 .submit-order{width:100%;margin-top:20px;padding:15px;border:0;border-radius:8px;background:var(--green);font-weight:900;cursor:pointer}
 .note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+
+@media(max-width:768px){
+ #moviesList{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+ #moviesList .movie-card{
+  padding:8px;
+  border-radius:10px;
+ }
+}
+
+@media(min-width:769px){
+ #moviesList{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px;
+ }
+}
+
 @media(max-width:650px){
  .nav{flex-direction:column;gap:15px}
  .nav-links{gap:13px;justify-content:center}
@@ -117,11 +225,9 @@ input:focus,select:focus{border-color:var(--blue)}
 </div>
 </section>
 
-
 <!-- INTERNET BUNDLES -->
 <section class="section" id="bundles">
 <div class="container">
-
 <div class="section-heading">
 <h2>OUR <span>INTERNET BUNDLES</span></h2>
 <p>Chagua kifurushi chako na uagize kwa urahisi.</p>
@@ -140,25 +246,23 @@ input:focus,select:focus{border-color:var(--blue)}
 <div class="packages" id="halotelPackages">
 <p>Inapakia vifurushi vya Halotel...</p>
 </div>
-
 </div>
 </section>
 
 <!-- MOVIES -->
 <section class="section" id="movies">
-  <div class="container">
+<div class="container">
+<div class="section-heading">
+<h2>MOVIES <span>& SERIES</span> 🎬</h2>
+<p>Chagua movie au series unayotaka kutazama.</p>
+</div>
 
-    <div class="section-heading">
-      <h2>MOVIES <span>& SERIES</span> 🎬</h2>
-      <p>Chagua movie au series unayotaka kutazama.</p>
-    </div>
-
-    <div class="packages" id="moviesList">
-      <p>Inapakia movies...</p>
-    </div>
-
-  </div>
+<div class="packages" id="moviesList">
+<p class="empty-movies">Inapakia movies...</p>
+</div>
+</div>
 </section>
+
 <!-- SERVICES -->
 <section class="section" id="services">
 <div class="container">
@@ -310,188 +414,140 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
 
  window.open("https://wa.me/255780528612?text="+message,"_blank");
 });
- // LOAD PACKAGES FROM API
+
+// API
 const API = "https://joseph-internet-api.cyberjoseph59.workers.dev";
 
+// LOAD PACKAGES
 async function loadPackages() {
-  const vodacom = document.getElementById("vodacomPackages");
-  const halotel = document.getElementById("halotelPackages");
+ const vodacom=document.getElementById("vodacomPackages");
+ const halotel=document.getElementById("halotelPackages");
 
-  try {
-    const response = await fetch(API + "/api/packages");
-    const data = await response.json();
+ try {
+  const response=await fetch(API+"/api/packages");
+  const data=await response.json();
 
-    if (!response.ok || !data.success) {
-      throw new Error("Imeshindwa kupata vifurushi");
-    }
-
-    vodacom.innerHTML = "";
-    halotel.innerHTML = "";
-
-    data.packages.forEach(pkg => {
-      const price = Number(pkg.price).toLocaleString("en-US");
-      const network = String(pkg.network).trim().toLowerCase();
-
-      const card = document.createElement("div");
-      card.className = "package-card";
-
-      const name = document.createElement("h3");
-      name.textContent = pkg.name;
-
-      const amount = document.createElement("p");
-      amount.textContent = price + " Tsh";
-
-      const buy = document.createElement("button");
-      buy.textContent = "NUNUA SASA";
-      buy.onclick = () => order(
-        pkg.network + " " + pkg.name,
-        price + " Tsh"
-      );
-
-      card.append(name, amount, buy);
-
-      if (network === "vodacom") {
-        vodacom.appendChild(card);
-      } else if (network === "halotel") {
-        halotel.appendChild(card);
-      }
-    });
-
-  } catch (error) {
-    console.error(error);
-    vodacom.textContent = "Imeshindwa kupakia vifurushi.";
-    halotel.textContent = "Imeshindwa kupakia vifurushi.";
+  if(!response.ok||!data.success){
+   throw new Error("Imeshindwa kupata vifurushi");
   }
+
+  vodacom.innerHTML="";
+  halotel.innerHTML="";
+
+  if(!data.packages||data.packages.length===0){
+   vodacom.textContent="Hakuna vifurushi vilivyowekwa.";
+   halotel.textContent="Hakuna vifurushi vilivyowekwa.";
+   return;
+  }
+
+  data.packages.forEach(pkg=>{
+   const price=Number(pkg.price).toLocaleString("en-US");
+   const network=String(pkg.network||"").trim().toLowerCase();
+
+   const card=document.createElement("div");
+   card.className="package-card";
+
+   const title=document.createElement("h3");
+   title.textContent=pkg.name;
+
+   const amount=document.createElement("div");
+   amount.className="price";
+   amount.textContent=price+" Tsh";
+
+   const buy=document.createElement("button");
+   buy.className="buy-btn";
+   buy.textContent="NUNUA SASA";
+   buy.onclick=()=>order(pkg.network+" "+pkg.name,price+" Tsh");
+
+   card.append(title,amount,buy);
+
+   if(network==="vodacom"){
+    vodacom.appendChild(card);
+   }else if(network==="halotel"){
+    halotel.appendChild(card);
+   }
+  });
+
+ } catch(error) {
+  console.error("Packages error:",error);
+  vodacom.textContent="Imeshindwa kupakia vifurushi.";
+  halotel.textContent="Imeshindwa kupakia vifurushi.";
+ }
+}
+
+// LOAD MOVIES
+async function loadMovies() {
+ const list=document.getElementById("moviesList");
+
+ try {
+  const response=await fetch(API+"/api/movies");
+  const data=await response.json();
+
+  if(!response.ok||!data.success){
+   throw new Error("Imeshindwa kupakia movies");
+  }
+
+  list.innerHTML="";
+
+  if(!data.movies||data.movies.length===0){
+   list.innerHTML='<p class="empty-movies">Hakuna movies zilizoongezwa bado.</p>';
+   return;
+  }
+
+  data.movies.forEach(movie=>{
+   const card=document.createElement("div");
+   card.className="movie-card";
+
+   const poster=document.createElement("div");
+   poster.className="movie-poster";
+
+   if(movie.poster_url){
+    const img=document.createElement("img");
+    img.src=movie.poster_url;
+    img.alt=movie.title||"Movie poster";
+    img.loading="lazy";
+    img.onerror=()=>{
+     poster.innerHTML="🎬";
+    };
+    poster.appendChild(img);
+   }else{
+    poster.textContent="🎬";
+   }
+
+   const status=document.createElement("span");
+   status.className="movie-status";
+   status.textContent=movie.category||"MOVIE";
+
+   const title=document.createElement("h3");
+   title.textContent=movie.title||"Movie";
+
+   const description=document.createElement("p");
+   description.textContent=movie.description||"";
+
+   const button=document.createElement("button");
+   button.className="buy-btn";
+   button.textContent="▶ TAZAMA SASA";
+
+   button.onclick=()=>{
+    if(movie.drive_url){
+     window.open(movie.drive_url,"_blank","noopener");
+    }else{
+     alert("Link ya kutazama haijawekwa bado.");
+    }
+   };
+
+   card.append(poster,status,title,description,button);
+   list.appendChild(card);
+  });
+
+ } catch(error) {
+  console.error("Movies error:",error);
+  list.innerHTML='<p class="empty-movies">Imeshindwa kupakia movies. Tafadhali jaribu tena.</p>';
+ }
 }
 
 loadPackages();
- // LOAD MOVIES FROM API
-async function loadMovies() {
-  const list = document.getElementById("moviesList");
-
-  try {
-    const response = await fetch(API + "/api/movies");
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error("Imeshindwa kupakia movies");
-    }
-
-    list.innerHTML = "";
-
-    if (!data.movies || data.movies.length === 0) {
-      list.innerHTML = "<p>Hakuna movies zilizoongezwa bado.</p>";
-      return;
-    }
-
-    data.movies.forEach(movie => {
-      const card = document.createElement("div");
-      card.className = "movie-card";
-
-      const poster = document.createElement("div");
-      poster.className = "movie-poster";
-
-      if (movie.poster_url) {
-        const img = document.createElement("img");
-        img.src = movie.poster_url;
-        img.alt = movie.title;
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.objectFit = "cover";
-        poster.appendChild(img);
-      } else {
-        poster.textContent = "🎬";
-      }
-
-      const status = document.createElement("span");
-      status.className = "movie-status";
-      status.textContent = movie.category || "MOVIE";
-
-      const title = document.createElement("h3");
-      title.textContent = movie.title;
-
-      const description = document.createElement("p");
-      description.textContent = movie.description || "";
-
-      const button = document.createElement("button");
-      button.textContent = "▶ TAZAMA SASA";
-      button.onclick = () => {
-        if (movie.drive_url) {
-          window.open(movie.drive_url, "_blank");
-        } else {
-          alert("Link ya kutazama haijawekwa bado.");
-        }
-      };
-
-      card.append(poster, status, title, description, button);
-      list.appendChild(card);
-    });
-
-  } catch (error) {
-    console.error(error);
-    list.textContent = "Imeshindwa kupakia movies. Tafadhali jaribu tena.";
-  }
-}
-
 loadMovies();
- /* MOVIES - NETSWAHILI STYLE */
-#moviesList {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-
-#moviesList .movie-card {
-  padding: 8px;
-  border-radius: 10px;
-  min-width: 0;
-}
-
-#moviesList .movie-poster {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  margin-bottom: 9px;
-  overflow: hidden;
-  font-size: 30px;
-  border-radius: 8px;
-}
-
-#moviesList .movie-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-#moviesList .movie-status {
-  font-size: 9px;
-  padding: 4px 7px;
-  margin-bottom: 7px;
-}
-
-#moviesList .movie-card h3 {
-  font-size: 13px;
-  margin-bottom: 6px;
-  line-height: 1.4;
-}
-
-#moviesList .movie-card p {
-  font-size: 11px;
-  line-height: 1.5;
-  margin-bottom: 9px;
-}
-
-#moviesList .movie-card button {
-  width: 100%;
-  font-size: 10px;
-  padding: 8px 3px;
-}
-
-@media (max-width: 768px) {
-  #moviesList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 </script>
 
 </body>
