@@ -335,6 +335,61 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
 
  window.open("https://wa.me/255780528612?text="+message,"_blank");
 });
+ // LOAD PACKAGES FROM API
+const API = "https://joseph-internet-api.cyberjoseph59.workers.dev";
+
+async function loadPackages() {
+  const vodacom = document.getElementById("vodacomPackages");
+  const halotel = document.getElementById("halotelPackages");
+
+  try {
+    const response = await fetch(API + "/api/packages");
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Imeshindwa kupata vifurushi");
+    }
+
+    vodacom.innerHTML = "";
+    halotel.innerHTML = "";
+
+    data.packages.forEach(pkg => {
+      const price = Number(pkg.price).toLocaleString("en-US");
+      const network = String(pkg.network).trim().toLowerCase();
+
+      const card = document.createElement("div");
+      card.className = "package-card";
+
+      const name = document.createElement("h3");
+      name.textContent = pkg.name;
+
+      const amount = document.createElement("p");
+      amount.textContent = price + " Tsh";
+
+      const buy = document.createElement("button");
+      buy.textContent = "NUNUA SASA";
+      buy.onclick = () => order(
+        pkg.network + " " + pkg.name,
+        price + " Tsh"
+      );
+
+      card.append(name, amount, buy);
+
+      if (network === "vodacom") {
+        vodacom.appendChild(card);
+      } else if (network === "halotel") {
+        halotel.appendChild(card);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    vodacom.textContent = "Imeshindwa kupakia vifurushi.";
+    halotel.textContent = "Imeshindwa kupakia vifurushi.";
+  }
+}
+
+loadPackages();
 </script>
 
 </body>
