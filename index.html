@@ -146,44 +146,19 @@ input:focus,select:focus{border-color:var(--blue)}
 
 <!-- MOVIES -->
 <section class="section" id="movies">
-<div class="container">
-<div class="section-heading">
-<h2>MOVIES <span>& SERIES</span> 🎬</h2>
-<p>Burudani za filamu na series. Filamu zitaongezwa hapa kupitia mfumo wa usimamizi.</p>
-</div>
-<div class="packages">
-<div class="movie-card">
-<div class="movie-poster">🥊</div>
-<span class="movie-status">FIGHTING</span>
-<h3>Fighting Movies</h3>
-<p>Filamu za mapigano na michezo ya ndondi.</p>
-</div>
-<div class="movie-card">
-<div class="movie-poster">💥</div>
-<span class="movie-status">ACTION</span>
-<h3>Action Movies</h3>
-<p>Filamu za kusisimua na matukio ya kusisimua.</p>
-</div>
-<div class="movie-card">
-<div class="movie-poster">📺</div>
-<span class="movie-status">SERIES</span>
-<h3>TV Series</h3>
-<p>Series na vipindi vitakavyoongezwa.</p>
-</div>
-<div class="movie-card">
-<div class="movie-poster">🎭</div>
-<span class="movie-status">DRAMA & COMEDY</span>
-<h3>Drama & Comedy</h3>
-<p>Burudani za drama na vichekesho.</p>
-</div>
-</div>
-<div class="empty-movies" style="margin-top:22px">
-<strong>🎞️ MOVIES COMING SOON</strong><br>
-Filamu na series zitawekwa hapa baada ya kuunganishwa kwa mfumo wa usimamizi.
-</div>
-</div>
-</section>
+  <div class="container">
 
+    <div class="section-heading">
+      <h2>MOVIES <span>& SERIES</span> 🎬</h2>
+      <p>Chagua movie au series unayotaka kutazama.</p>
+    </div>
+
+    <div class="packages" id="moviesList">
+      <p>Inapakia movies...</p>
+    </div>
+
+  </div>
+</section>
 <!-- SERVICES -->
 <section class="section" id="services">
 <div class="container">
@@ -390,6 +365,75 @@ async function loadPackages() {
 }
 
 loadPackages();
+ // LOAD MOVIES FROM API
+async function loadMovies() {
+  const list = document.getElementById("moviesList");
+
+  try {
+    const response = await fetch(API + "/api/movies");
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Imeshindwa kupakia movies");
+    }
+
+    list.innerHTML = "";
+
+    if (!data.movies || data.movies.length === 0) {
+      list.innerHTML = "<p>Hakuna movies zilizoongezwa bado.</p>";
+      return;
+    }
+
+    data.movies.forEach(movie => {
+      const card = document.createElement("div");
+      card.className = "movie-card";
+
+      const poster = document.createElement("div");
+      poster.className = "movie-poster";
+
+      if (movie.poster_url) {
+        const img = document.createElement("img");
+        img.src = movie.poster_url;
+        img.alt = movie.title;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        poster.appendChild(img);
+      } else {
+        poster.textContent = "🎬";
+      }
+
+      const status = document.createElement("span");
+      status.className = "movie-status";
+      status.textContent = movie.category || "MOVIE";
+
+      const title = document.createElement("h3");
+      title.textContent = movie.title;
+
+      const description = document.createElement("p");
+      description.textContent = movie.description || "";
+
+      const button = document.createElement("button");
+      button.textContent = "▶ TAZAMA SASA";
+      button.onclick = () => {
+        if (movie.drive_url) {
+          window.open(movie.drive_url, "_blank");
+        } else {
+          alert("Link ya kutazama haijawekwa bado.");
+        }
+      };
+
+      card.append(poster, status, title, description, button);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = "Imeshindwa kupakia movies. Tafadhali jaribu tena.";
+  }
+}
+
+loadMovies();
 </script>
 
 </body>
